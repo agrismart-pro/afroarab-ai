@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0a0c10;
+  --color-surface: #111318;
+  --color-surface-hover: #1a1d25;
+  --color-primary-gold: #D4AF37;
+  --color-primary-gold-hover: #e0c354;
+  --color-status-online: #10B981;
+  --color-text-main: #F3F4F6;
+  --color-text-muted: #9CA3AF;
+  --font-family-montserrat: 'Montserrat', sans-serif;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text-main);
+  font-family: var(--font-family-montserrat);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-hover);
+  border-radius: 3px;
+}
