@@ -51,11 +51,11 @@ export default function ChatInterface() {
         /* الواجهة الخاوية والأنيميشن السحري */
         <div className={`flex-1 flex flex-col items-center transition-all duration-500 ease-in-out ${sidebarOpen ? 'justify-end pb-10' : 'justify-center pt-10'}`}>
           
-          <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="flex flex-col items-center mb-8">
+          <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="flex flex-col items-center mb-[80px]">
             {/* اللوجو كبر فالواجهة */}
-            <img src="/logo.png" alt="Logo" className="w-45 h-45 drop-shadow-[0_0_20px_rgba(255,255,255,0.5)] mx-auto" />
+            <img src="/logo.png" alt="Logo" className="w-[120px] h-[120px] drop-shadow-[0_0_20px_rgba(255,255,255,0.5)] mx-auto" />
             {/* النص اللي طلبتي بالضبط */}
-            <p className="text-text-muted text-lg mt-6 font-normal">Hello, how can i help you today?</p>
+            <p className="text-text-muted text-lg mt-1 font-normal">Hello, how can i help you today?</p>
           </motion.div>
 
           {/* خانة السؤال اللي كتتحرك تلقائيا */}
