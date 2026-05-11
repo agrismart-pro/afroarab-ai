@@ -4,8 +4,7 @@ import "./globals.css";
 import LanguageProvider from "@/components/providers/LanguageProvider";
 import Sidebar from "@/components/layout/Sidebar";
 import SettingsModal from "@/components/modals/SettingsModal";
-import AuthModal from "@/components/modals/AuthModal";
-import HelpModal from "@/components/modals/HelpModal";
+import LoginModal from "@/components/modals/LoginModal";
 
 const montserrat = Montserrat({
   subsets: ["latin"], 
@@ -14,24 +13,27 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "AfroArab AI",
+  title: "AfroArab",
   description: "Empowering Youth through Localized and Culturally Rooted AI",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html lang="en" className="dark">
       <body className={`${montserrat.variable} font-montserrat antialiased`}>
         <LanguageProvider>
           <div className="flex h-screen overflow-hidden bg-background">
             <Sidebar />
-            <main className="flex-1 overflow-y-auto">
+            <main className="flex-1 flex flex-col overflow-hidden relative">
               {children}
             </main>
           </div>
           <SettingsModal />
-          <AuthModal />
-          <HelpModal />
+          <LoginModal />
         </LanguageProvider>
       </body>
     </html>

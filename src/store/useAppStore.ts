@@ -1,8 +1,5 @@
 import { create } from 'zustand';
-import { translations } from '@/lib/translations';
-
-export type Language = 'en' | 'ar' | 'fr' | 'es' | 'pt' | 'de' | 'nl' | 'zh' | 'ja' | 'ko' | 'fil' | 'id';
-export type Direction = 'ltr' | 'rtl';
+import { translations, Language } from '@/lib/translations';
 
 interface AppState {
   messages: { role: "user" | "assistant"; content: string }[];
@@ -11,16 +8,14 @@ interface AppState {
   isLoading: boolean;
   setIsLoading: (loading: boolean) => void;
   language: Language;
-  direction: Direction;
+  direction: 'ltr' | 'rtl';
   sidebarOpen: boolean;
   settingsOpen: boolean;
-  authOpen: boolean;
-  helpOpen: boolean;
+  loginOpen: boolean;
   setLanguage: (lang: Language) => void;
   toggleSidebar: () => void;
   toggleSettings: () => void;
-  toggleAuth: () => void;
-  toggleHelp: () => void;
+  toggleLogin: () => void;
   t: (key: string) => string;
 }
 
@@ -31,8 +26,7 @@ export const useAppStore = create<AppState>((set, get) => ({
   direction: 'ltr',
   sidebarOpen: true,
   settingsOpen: false,
-  authOpen: false,
-  helpOpen: false,
+  loginOpen: false,
   messages: [],
   isLoading: false,
 
@@ -43,12 +37,9 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   toggleSidebar: () => set((state) => ({ sidebarOpen: !state.sidebarOpen })),
   toggleSettings: () => set((state) => ({ settingsOpen: !state.settingsOpen })),
-  toggleAuth: () => set((state) => ({ authOpen: !state.authOpen })),
-  toggleHelp: () => set((state) => ({ helpOpen: !state.helpOpen })),
+  toggleLogin: () => set((state) => ({ loginOpen: !state.loginOpen })),
   
-  addMessage: (role, content) => set((state) => ({ 
-    messages: [...state.messages, { role, content }] 
-  })),
+  addMessage: (role, content) => set((state) => ({ messages: [...state.messages, { role, content }] })),
   
   updateLastMessage: (content) => set((state) => {
     const updatedMessages = [...state.messages];
@@ -63,6 +54,6 @@ export const useAppStore = create<AppState>((set, get) => ({
   t: (key: string) => {
     const lang = get().language;
     const dict = translations[lang] || translations.en;
-    return dict[key as keyof typeof dict] || key;
+    return dict[key] || key;
   }
 }));

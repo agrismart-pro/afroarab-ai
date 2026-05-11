@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, FormEvent, KeyboardEvent } from 'react';
-import { Send, Mic } from 'lucide-react';
+import { Send, Mic, Plus, ChevronDown } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 
 interface InputBarProps {
@@ -9,9 +9,18 @@ interface InputBarProps {
   isLoading: boolean;
 }
 
+const models = [
+  { id: 'fast', name: 'Fast', desc: 'Quick responses' },
+  { id: 'thinking', name: 'Thinking', desc: 'Deep analysis' },
+  { id: 'pro', name: 'Pro', desc: 'Premium quality' },
+];
+
 export default function InputBar({ onSubmit, isLoading }: InputBarProps) {
   const [input, setInput] = useState('');
+  const [selectedModel, setSelectedModel] = useState('fast');
+  const [showModels, setShowModels] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const { t } = useAppStore();
 
   const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -37,15 +46,41 @@ export default function InputBar({ onSubmit, isLoading }: InputBarProps) {
     if (textareaRef.current) textareaRef.current.style.height = 'auto';
   };
 
+  const handleFileClick = () => {
+    fileInputRef.current?.click();
+  };
+
   return (
-    <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background via-background/95 to-transparent pointer-events-none">
-      <div className="max-w-3xl mx-auto pointer-events-auto">
-        <form onSubmit={handleSubmit} className="flex items-end gap-3 bg-surface/80 backdrop-blur-xl border border-white/5 rounded-2xl p-3 shadow-[0_0_15px_rgba(0,0,0,0.5)] transition-all duration-300 focus-within:border-primary-gold/30 focus-within:shadow-[0_0_20px_rgba(212,175,55,0.1)]">
-          <button type="button" className="p-2 text-gray-500 hover:text-primary-gold transition-colors rounded-lg hover:bg-white/5 mb-0.5" aria-label="Voice Input"><Mic size={20} /></button>
-          <textarea ref={textareaRef} value={input} onChange={handleInputChange} onKeyDown={handleKeyDown} placeholder={t('placeholder')} rows={1} className="flex-1 bg-transparent resize-none outline-none max-h-36 text-gray-100 placeholder:text-gray-600 py-2 text-sm leading-relaxed" />
-          <button type="submit" disabled={!input.trim() || isLoading} className={`p-2 rounded-xl transition-all duration-200 mb-0.5 ${ input.trim() ? 'bg-primary-gold text-black hover:bg-primary-gold-hover scale-105 shadow-[0_0_10px_rgba(212,175,55,0.4)]' : 'text-gray-600 cursor-default' }`} aria-label="Send message"><Send size={20} /></button>
-        </form>
+    <form onSubmit={handleSubmit} className="flex items-end gap-2 bg-surface border border-white/5 rounded-2xl p-3 shadow-[0_0_15px_rgba(0,0,0,0.5)] transition-all duration-300 focus-within:border-accent/20">
+      
+      <button type="button" onClick={handleFileClick} className="p-2 text-text-muted hover:text-accent transition-colors rounded-lg hover:bg-white/5 mb-0.5">
+        <Plus size={20} />
+      </button>
+      <input type="file" ref={fileInputRef} className="hidden" />
+
+      <textarea ref={textareaRef} value={input} onChange={handleInputChange} onKeyDown={handleKeyDown} placeholder={t('placeholder')} rows={1} className="flex-1 bg-transparent resize-none outline-none max-h-36 text-text-main placeholder:text-text-muted py-2 text-sm leading-relaxed" />
+      
+      <div className="relative">
+        <button type="button" onClick={() => setShowModels(!showModels)} className="flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-semibold text-accent hover:bg-white/5 transition-colors mb-1.5">
+          {models.find(m => m.id === selectedModel)?.name}
+          <ChevronDown size={14} />
+        </button>
+        {showModels && (
+          <div className="absolute bottom-full left-0 mb-2 w-48 bg-surface border border-white/10 rounded-xl shadow-2xl overflow-hidden z-50">
+            {models.map((model) => (
+              <button key={model.id} type="button" onClick={() => { setSelectedModel(model.id); setShowModels(false); }} className={`w-full text-left p-3 hover:bg-surface-hover transition-colors ${selectedModel === model.id ? 'text-accent' : 'text-text-muted'}`}>
+                <div className="text-sm font-semibold flex items-center justify-between">{model.name} {selectedModel === model.id && <span className="w-2 h-2 bg-accent rounded-full"></span>}</div>
+                <div className="text-[10px] opacity-70 mt-0.5">{model.desc}</div>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
-    </div>
+
+      <button type="button" className="p-2 text-text-muted hover:text-accent transition-colors rounded-lg hover:bg-white/5 mb-0.5"><Mic size={20} /></button>
+
+      <button type="submit" disabled={!input.trim() || isLoading} className={`p-2 rounded-xl transition-all duration-200 mb-0.5 ${ input.trim() ? 'bg-accent text-black hover:bg-accent-hover scale-105' : 'text-text-muted cursor-default' }`}><Send size={20} /></button>
+
+    </form>
   );
 }
